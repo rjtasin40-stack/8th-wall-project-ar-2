@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Sofa AR Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body style="margin:0; overflow:hidden;">
+<script>
+  // WebXR + Three.js setup
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera();
+  const renderer = new THREE.WebGLRenderer({antialias:true, alpha:true});
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.xr.enabled = true;
+  document.body.appendChild(renderer.domElement);
+
+  // Add light
+  const light = new THREE.HemisphereLight(0xffffff, 0x444444, 1);
+  scene.add(light);
+
+  // Load sofa model
+  const loader = new THREE.GLTFLoader();
+  let sofa;
+  loader.load('sofa.glb', function(gltf) {
+    sofa = gltf.scene;
+    sofa.scale.set(0.5,0.5,0.5);
+    scene.add(sofa);
+  });
+
+  // AR button
+  document.body.appendChild(THREE.WebXR.createButton(renderer));
+
+  // Animation loop
+  function animate() {
+    renderer.setAnimationLoop(() => {
+      renderer.render(scene, camera);
+    });
+  }
+  animate();
+</script>
+</body>
+</html>
